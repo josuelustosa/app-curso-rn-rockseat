@@ -4,6 +4,7 @@ import { Image, StyleSheet, TouchableOpacity, View } from "react-native";
 import { colors } from "@/styles/colors";
 
 import { Category } from "@/components/Category";
+import { categories } from "@/utils/categories";
 
 export default function Index() {
   return (
@@ -15,9 +16,21 @@ export default function Index() {
         </TouchableOpacity>
       </View>
 
-      <Category name="Projetos" icon="code" isSelected />
-      <Category name="Site" icon="language" isSelected={false} />
-      <Category name="Vídeo" icon="movie" isSelected={false} />
+      <Category
+        name={categories[0].name}
+        icon={categories[0].icon}
+        isSelected
+      />
+      <Category
+        name={categories[1].name}
+        icon={categories[1].icon}
+        isSelected={false}
+      />
+      <Category
+        name={categories[2].name}
+        icon={categories[2].icon}
+        isSelected={false}
+      />
     </View>
   );
 }
