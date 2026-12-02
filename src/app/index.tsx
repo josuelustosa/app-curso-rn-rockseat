@@ -4,6 +4,7 @@ import { Image, StyleSheet, TouchableOpacity, View } from "react-native";
 import { colors } from "@/styles/colors";
 
 import { CategoryList } from "@/components/CategoryList";
+import { Link } from "@/components/Link";
 
 export default function Index() {
   return (
@@ -16,6 +17,11 @@ export default function Index() {
       </View>
 
       <CategoryList />
+      <Link
+        name="Josué Lustosa - Bio"
+        url="https://links-josue-lustosa.vercel.app/"
+        onDetails={() => console.log("Clicou!")}
+      />
     </View>
   );
 }
