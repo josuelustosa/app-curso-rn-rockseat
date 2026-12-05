@@ -2,7 +2,9 @@ import { MaterialIcons } from "@react-native-vector-icons/material-icons";
 import {
   FlatList,
   Image,
+  Modal,
   StyleSheet,
+  Text,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -38,6 +40,29 @@ export default function Index() {
         contentContainerStyle={styles.linksContent}
         showsVerticalScrollIndicator={false}
       />
+
+      <Modal transparent visible={true}>
+        <View style={styles.modal}>
+          <View style={styles.modalContent}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalCategory}>Projetos</Text>
+              <TouchableOpacity>
+                <MaterialIcons
+                  name="close"
+                  size={20}
+                  color={colors.gray[400]}
+                />
+              </TouchableOpacity>
+            </View>
+
+            <Text style={styles.modalLinkName}>Josué Lustosa - Bio</Text>
+
+            <Text style={styles.modalUrl}>
+              https://links-josue-lustosa.vercel.app
+            </Text>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -76,5 +101,43 @@ const styles = StyleSheet.create({
     gap: 20,
     padding: 24,
     paddingBottom: 100,
+  },
+
+  modal: {
+    flex: 1,
+    justifyContent: "flex-end",
+  },
+
+  modalContent: {
+    backgroundColor: colors.gray[900],
+    borderTopWidth: 1,
+    borderTopColor: colors.gray[800],
+    paddingBottom: 42,
+    padding: 24,
+  },
+
+  modalHeader: {
+    width: "100%",
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 32,
+  },
+
+  modalCategory: {
+    flex: 1,
+    fontSize: 16,
+    fontWeight: "500",
+    color: colors.gray[400],
+  },
+
+  modalLinkName: {
+    fontSize: 18,
+    fontWeight: "600",
+    color: colors.gray[200],
+  },
+
+  modalUrl: {
+    fontSize: 14,
+    color: colors.gray[400],
   },
 });
