@@ -13,6 +13,7 @@ import { colors } from "@/styles/colors";
 
 import { CategoryList } from "@/components/CategoryList";
 import { Link } from "@/components/Link";
+import { Option } from "@/components/Option";
 
 export default function Index() {
   return (
@@ -60,6 +61,11 @@ export default function Index() {
             <Text style={styles.modalUrl}>
               https://links-josue-lustosa.vercel.app
             </Text>
+
+            <View style={styles.modalFooter}>
+              <Option name="Excluir" icon="delete" variant="secondary" />
+              <Option name="Abrir" icon="language" variant="primary" />
+            </View>
           </View>
         </View>
       </Modal>
@@ -139,5 +145,15 @@ const styles = StyleSheet.create({
   modalUrl: {
     fontSize: 14,
     color: colors.gray[400],
+  },
+
+  modalFooter: {
+    flexDirection: "row",
+    marginTop: 32,
+    width: "100%",
+    justifyContent: "space-between",
+    borderTopWidth: 1,
+    borderTopColor: colors.gray[600],
+    paddingVertical: 14,
   },
 });
